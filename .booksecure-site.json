@@ -3,17 +3,18 @@
   "files": [
     ".nojekyll",
     "apple-touch-icon.png",
+    "dr-alaa-sabra/index.html",
+    "dr-alaa-sabra/math/math1050-ch2/index.html",
+    "dr-alaa-sabra/math/math1050-ch3/index.html",
+    "dr-alaa-sabra/math/math1050-ch4/index.html",
+    "dr-alaa-sabra/physics/phys1010-ch2/index.html",
+    "dr-alaa-sabra/physics/phys1010-ch3/index.html",
+    "dr-alaa-sabra/physics/phys1010-ch4/index.html",
+    "dr-alaa-sabra/physics/phys1010-ch5/index.html",
     "icon-192.png",
     "icon-512.png",
     "index.html",
     "manifest.webmanifest",
-    "math/math1050-ch2/index.html",
-    "math/math1050-ch3/index.html",
-    "math/math1050-ch4/index.html",
-    "physics/phys1010-ch2/index.html",
-    "physics/phys1010-ch3/index.html",
-    "physics/phys1010-ch4/index.html",
-    "physics/phys1010-ch5/index.html",
     "sw.js"
   ]
 }

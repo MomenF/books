@@ -7,12 +7,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="د. علاء صبرة">
+<meta name="apple-mobile-web-app-title" content="BookSecure">
 <meta name="description" content="الكتب التفاعلية">
-<meta property="og:title" content="د. علاء صبرة">
+<meta property="og:title" content="BookSecure">
 <meta property="og:description" content="الكتب التفاعلية">
-<meta property="og:image" content="https://momenf.github.io/dr-alaa-sabra/icon-512.png">
-<title>د. علاء صبرة</title>
+<meta property="og:image" content="https://momenf.github.io/books/icon-512.png">
+<title>BookSecure</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -37,14 +37,15 @@ body{background:#dfe4f1;color:var(--ink);font-family:var(--f-ar);-webkit-tap-hig
 #app{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;max-width:480px;margin:0 auto;background:var(--bg);isolation:isolate}
 #app::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(47,91,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(47,91,255,.045) 1px,transparent 1px);background-size:22px 22px}
 @media (min-width:520px){#app{box-shadow:0 0 0 1px var(--line2),0 30px 80px -30px rgba(11,22,64,.35)}}
-.hero{position:relative;overflow:hidden;padding:calc(24px + env(safe-area-inset-top)) 20px 26px;border-radius:0 0 28px 28px;background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 60%,var(--navy3) 100%);color:#fff;box-shadow:0 20px 40px -24px rgba(11,22,64,.8)}
+.hero{position:relative;overflow:hidden;padding:calc(22px + env(safe-area-inset-top)) 20px 26px;border-radius:0 0 28px 28px;background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 60%,var(--navy3) 100%);color:#fff;box-shadow:0 20px 40px -24px rgba(11,22,64,.8)}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;-webkit-mask:linear-gradient(180deg,#000,transparent 85%);mask:linear-gradient(180deg,#000,transparent 85%)}
 .hero::after{content:"";position:absolute;top:-10px;left:24px;width:84px;height:132px;background:linear-gradient(115deg,transparent 0 22%,var(--blue) 22% 38%,transparent 38% 46%,var(--cyan) 46% 60%,transparent 60% 68%,var(--orange) 68% 80%,transparent 80%)}
+.back{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;padding:6px 13px;border:1px solid rgba(255,255,255,.22);border-radius:99px;background:rgba(255,255,255,.1);color:#fff;font:700 13px var(--f-ar);text-decoration:none}
 .top{position:relative;z-index:1;display:flex;align-items:center;gap:12px;animation:rise .6s var(--ease) both}
 .cap{flex:none;display:grid;place-items:center;width:48px;height:48px;border:2px solid rgba(30,187,240,.8);border-radius:50%}
 .cap svg{width:26px;height:26px}
 .k{color:#9fb6ff;font:700 13px/1.5 var(--f-ar)}
-.k b{display:block;color:#fff;font:800 23px/1.3 var(--f-ar)}
+.k b{display:block;color:#fff;font:800 23px/1.3 var(--f-h),var(--f-ar)}
 .lead{position:relative;z-index:1;margin:18px 0 0;max-width:34ch;color:#c9d6ff;font:600 13.5px/1.85 var(--f-ar);animation:rise .7s var(--ease) .1s both}
 .body{flex:1;display:grid;align-content:start;gap:18px;padding:18px 16px calc(24px + env(safe-area-inset-bottom))}
 .install{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--sh1);animation:rise .7s var(--ease) .15s both}
@@ -57,7 +58,7 @@ body{background:#dfe4f1;color:var(--ink);font-family:var(--f-ar);-webkit-tap-hig
 .subject{animation:rise .7s var(--ease) .2s both}
 .unit{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 2px 10px}
 .uno{flex:none;padding:6px 8px;border-radius:6px;background:var(--navy);color:#fff;font:800 10.5px/1 var(--f-h);letter-spacing:1.6px;box-shadow:inset 0 -2px 0 var(--orange)}
-.ut{color:var(--navy);font:800 18px/1.3 var(--f-h)}
+.ut{color:var(--navy);font:800 18px/1.3 var(--f-h),var(--f-ar)}
 .cnt{color:var(--ink3);font:700 12.5px var(--f-ar)}
 .list{display:grid;gap:10px}
 .ch{display:flex;align-items:center;gap:12px;min-height:76px;padding:12px 14px;border:1px solid var(--line);border-right:4px solid var(--blue);border-radius:14px;background:#fff;color:inherit;text-decoration:none;box-shadow:var(--sh1);transition:transform .12s}
@@ -65,9 +66,12 @@ body{background:#dfe4f1;color:var(--ink);font-family:var(--f-ar);-webkit-tap-hig
 .hex{position:relative;flex:none;display:grid;place-items:center;width:46px;height:46px}
 .hex::before{content:"";position:absolute;inset:0;background:linear-gradient(150deg,var(--cyan),var(--blue));-webkit-clip-path:var(--hex);clip-path:var(--hex)}
 .hex b{position:relative;color:#fff;font:800 17px var(--f-h)}
+.hex svg{position:relative;width:24px;height:24px;color:#fff}
 .txt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
 .ar{color:var(--navy);font:800 16px/1.5 var(--f-ar)}
+.tname{color:var(--navy);font:800 16.5px/1.45 var(--f-h),var(--f-ar)}
 .en{align-self:stretch;color:var(--ink3);font:600 12.5px/1.45 var(--f-b);text-align:right}
+.meta{color:var(--ink3);font:700 12.5px/1.5 var(--f-ar)}
 .state{display:none;align-items:center;gap:4px;margin-top:4px;padding:2px 9px;border-radius:99px;background:#e6f7f0;color:#08774f;font:700 11.5px var(--f-ar)}
 .state.on{display:inline-flex}
 .state svg{width:12px;height:12px}
@@ -93,9 +97,9 @@ footer{color:var(--ink3);font:600 12.5px/1.9 var(--f-ar);text-align:center}
   <header class="hero">
     <div class="top">
       <span class="cap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.6V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.4"/><path d="M22 9.5V15"/></svg></span>
-      <div class="k">الكتب التفاعلية<b>د. علاء صبرة</b></div>
+      <div class="k">الكتب التفاعلية<b>BookSecure</b></div>
     </div>
-    <p class="lead">اختر الفصل وأدخل كود التفعيل مرة واحدة على جهازك. إذا كان كودك يفتح كل الفصول ستفتح بقية الفصول تلقائياً.</p>
+    <p class="lead">اختر مدرسك ثم الفصل، وأدخل كود التفعيل مرة واحدة على جهازك.</p>
   </header>
 
   <main class="body">
@@ -109,73 +113,14 @@ footer{color:var(--ink3);font:600 12.5px/1.9 var(--f-ar);text-align:center}
   </section>
 
   <section class="subject">
-    <div class="unit"><span class="uno" dir="ltr">MATH 1050</span><span class="ut">Math</span><span class="cnt">3 فصول</span></div>
-    <div class="list">
-      <a class="ch" href="math/math1050-ch2/">
-        <span class="hex"><b>2</b></span>
+    <div class="unit"><span class="ut">المدرسين</span><span class="cnt">مدرس واحد</span></div>
+    <div class="list" id="teachers">
+      <a class="ch" href="dr-alaa-sabra/" data-prefix="DR-ALAA-SABRA-">
+        <span class="hex" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.6V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.4"/><path d="M22 9.5V15"/></svg></span>
         <span class="txt">
-          <span class="ar">النهايات والاتصال</span>
-          <span class="en" dir="ltr">Limits and Continuity</span>
-          <span class="state" data-code="MATH1050-CH2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>مفعّل على هذا الجهاز</span>
-        </span>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></span>
-      </a>
-      <a class="ch" href="math/math1050-ch3/">
-        <span class="hex"><b>3</b></span>
-        <span class="txt">
-          <span class="ar">المشتقات وطرق الاشتقاق</span>
-          <span class="en" dir="ltr">Derivatives and Differentiation Techniques</span>
-          <span class="state" data-code="MATH1050-CH3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>مفعّل على هذا الجهاز</span>
-        </span>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></span>
-      </a>
-      <a class="ch" href="math/math1050-ch4/">
-        <span class="hex"><b>4</b></span>
-        <span class="txt">
-          <span class="ar">تطبيقات التفاضل</span>
-          <span class="en" dir="ltr">Applications of Differentiation</span>
-          <span class="state" data-code="MATH1050-CH4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>مفعّل على هذا الجهاز</span>
-        </span>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></span>
-      </a>
-    </div>
-  </section>
-  <section class="subject">
-    <div class="unit"><span class="uno" dir="ltr">PHYS 1010</span><span class="ut">Physics</span><span class="cnt">4 فصول</span></div>
-    <div class="list">
-      <a class="ch" href="physics/phys1010-ch2/">
-        <span class="hex"><b>2</b></span>
-        <span class="txt">
-          <span class="ar">المرونة</span>
-          <span class="en" dir="ltr">Elasticity</span>
-          <span class="state" data-code="PHYS1010-CH2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>مفعّل على هذا الجهاز</span>
-        </span>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></span>
-      </a>
-      <a class="ch" href="physics/phys1010-ch3/">
-        <span class="hex"><b>3</b></span>
-        <span class="txt">
-          <span class="ar">ميكانيكا الموائع</span>
-          <span class="en" dir="ltr">Fluid Mechanics</span>
-          <span class="state" data-code="PHYS1010-CH3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>مفعّل على هذا الجهاز</span>
-        </span>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></span>
-      </a>
-      <a class="ch" href="physics/phys1010-ch4/">
-        <span class="hex"><b>4</b></span>
-        <span class="txt">
-          <span class="ar">الحرارة والقانون الأول للديناميكا الحرارية</span>
-          <span class="en" dir="ltr">Temperature, Heat and the First Law</span>
-          <span class="state" data-code="PHYS1010-CH4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>مفعّل على هذا الجهاز</span>
-        </span>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></span>
-      </a>
-      <a class="ch" href="physics/phys1010-ch5/">
-        <span class="hex"><b>5</b></span>
-        <span class="txt">
-          <span class="ar">الموجات والصوت</span>
-          <span class="en" dir="ltr">Waves and Sound</span>
-          <span class="state" data-code="PHYS1010-CH5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>مفعّل على هذا الجهاز</span>
+          <span class="tname" dir="auto">Dr. Alaa Sabra</span>
+          <span class="meta">7 فصول · <bdi>Math</bdi> · <bdi>Physics</bdi></span>
+          <span class="state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>مفعّل على هذا الجهاز</span>
         </span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></span>
       </a>
@@ -205,9 +150,10 @@ footer{color:var(--ink3);font:600 12.5px/1.9 var(--f-ar);text-align:center}
 <script>
 (function () {
   'use strict';
+  var ROOT = "./";
   var standalone = navigator.standalone === true || Boolean(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
   var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register(ROOT + 'sw.js', { scope: ROOT }).catch(function () {});
 
   var box = document.getElementById('install');
   var sheet = document.getElementById('ios-sheet');
@@ -235,11 +181,14 @@ footer{color:var(--ink3);font:600 12.5px/1.9 var(--f-ar);text-align:center}
   document.getElementById('sheet-close').addEventListener('click', function () { sheet.classList.add('hidden'); });
   sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.classList.add('hidden'); });
 
-  var marks = document.querySelectorAll('.state[data-code]');
-  for (var i = 0; i < marks.length; i++) {
-    var saved = null;
-    try { saved = localStorage.getItem('__bs_v1_lic_' + marks[i].getAttribute('data-code')); } catch (_) {}
-    if (saved) marks[i].classList.add('on');
+  var saved = [];
+  try { for (var i = 0; i < localStorage.length; i++) saved.push(localStorage.key(i)); } catch (_) {}
+  var list = document.getElementById('teachers');
+  var cards = list.querySelectorAll('a[data-prefix]');
+  for (var c = cards.length - 1; c >= 0; c--) {
+    var pre = '__bs_v1_lic_' + cards[c].getAttribute('data-prefix');
+    var has = saved.some(function (k) { return k.indexOf(pre) === 0; });
+    if (has) { cards[c].querySelector('.state').classList.add('on'); list.insertBefore(cards[c], list.firstChild); }
   }
 })();
 </script>

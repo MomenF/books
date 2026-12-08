@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1640">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BookSecure">
+<meta name="description" content="الكتب التفاعلية">
+<meta property="og:title" content="Dr. Alaa Sabra · BookSecure">
+<meta property="og:description" content="الكتب التفاعلية">
+<meta property="og:image" content="https://momenf.github.io/books/icon-512.png">
+<title>Dr. Alaa Sabra · BookSecure</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Sora:wght@700;800&display=swap">
+<style>
+:root{
+  --navy:#0b1640;--navy2:#13277a;--navy3:#1d3aa8;--blue:#2f5bff;--cyan:#1ebbf0;--orange:#ffb020;
+  --ink:#0b1640;--ink2:#3d4a73;--ink3:#7d88a8;--line:#e3e8f4;--line2:#cfd7ea;--bg:#f3f5fb;
+  --f-h:"Sora","Plus Jakarta Sans",system-ui,sans-serif;
+  --f-b:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-ar:"Cairo","Segoe UI",Tahoma,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --sh1:0 1px 2px rgba(11,22,64,.06),0 6px 18px -10px rgba(11,22,64,.28);
+  --hex:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{min-height:100%;margin:0}
+body{background:#dfe4f1;color:var(--ink);font-family:var(--f-ar);-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+#app{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;max-width:480px;margin:0 auto;background:var(--bg);isolation:isolate}
+#app::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(47,91,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(47,91,255,.045) 1px,transparent 1px);background-size:22px 22px}
+@media (min-width:520px){#app{box-shadow:0 0 0 1px var(--line2),0 30px 80px -30px rgba(11,22,64,.35)}}
+.hero{position:relative;overflow:hidden;padding:calc(22px + env(safe-area-inset-top)) 20px 26px;border-radius:0 0 28px 28px;background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 60%,var(--navy3) 100%);color:#fff;box-shadow:0 20px 40px -24px rgba(11,22,64,.8)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;-webkit-mask:linear-gradient(180deg,#000,transparent 85%);mask:linear-gradient(180deg,#000,transparent 85%)}
+.hero::after{content:"";position:absolute;top:-10px;left:24px;width:84px;height:132px;background:linear-gradient(115deg,transparent 0 22%,var(--blue) 22% 38%,transparent 38% 46%,var(--cyan) 46% 60%,transparent 60% 68%,var(--orange) 68% 80%,transparent 80%)}
+.back{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;padding:6px 13px;border:1px solid rgba(255,255,255,.22);border-radius:99px;background:rgba(255,255,255,.1);color:#fff;font:700 13px var(--f-ar);text-decoration:none}
+.top{position:relative;z-index:1;display:flex;align-items:center;gap:12px;animation:rise .6s var(--ease) both}
+.cap{flex:none;display:grid;place-items:center;width:48px;height:48px;border:2px solid rgba(30,187,240,.8);border-radius:50%}
+.cap svg{width:26px;height:26px}
+.k{color:#9fb6ff;font:700 13px/1.5 var(--f-ar)}
+.k b{display:block;color:#fff;font:800 23px/1.3 var(--f-h),var(--f-ar)}
+.lead{position:relative;z-index:1;margin:18px 0 0;max-width:34ch;color:#c9d6ff;font:600 13.5px/1.85 var(--f-ar);animation:rise .7s var(--ease) .1s both}
+.body{flex:1;display:grid;align-content:start;gap:18px;padding:18px 16px calc(24px + env(safe-area-inset-bottom))}
+.install{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--sh1);animation:rise .7s var(--ease) .15s both}
+.install .ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(110deg,var(--navy),var(--navy3));color:#fff;box-shadow:inset 0 -3px 0 var(--orange)}
+.install .ic svg{width:21px;height:21px}
+.install div{flex:1;min-width:0}
+.install b{display:block;color:var(--navy);font:800 15px/1.4 var(--f-ar)}
+.install span{display:block;color:var(--ink2);font:600 12.5px/1.6 var(--f-ar)}
+.install button{flex:none;min-height:42px;padding:0 18px;border:0;border-radius:12px;background:linear-gradient(110deg,var(--navy),var(--navy3));color:#fff;font:800 14px var(--f-ar);box-shadow:inset 0 -3px 0 var(--orange);cursor:pointer}
+.subject{animation:rise .7s var(--ease) .2s both}
+.unit{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 2px 10px}
+.uno{flex:none;padding:6px 8px;border-radius:6px;background:var(--navy);color:#fff;font:800 10.5px/1 var(--f-h);letter-spacing:1.6px;box-shadow:inset 0 -2px 0 var(--orange)}
+.ut{color:var(--navy);font:800 18px/1.3 var(--f-h),var(--f-ar)}
+.cnt{color:var(--ink3);font:700 12.5px var(--f-ar)}
+.list{display:grid;gap:10px}
+.ch{display:flex;align-items:center;gap:12px;min-height:76px;padding:12px 14px;border:1px solid var(--line);border-right:4px solid var(--blue);border-radius:14px;background:#fff;color:inherit;text-decoration:none;box-shadow:var(--sh1);transition:transform .12s}
+.ch:active{transform:scale(.99)}
+.hex{position:relative;flex:none;display:grid;place-items:center;width:46px;height:46px}
+.hex::before{content:"";position:absolute;inset:0;background:linear-gradient(150deg,var(--cyan),var(--blue));-webkit-clip-path:var(--hex);clip-path:var(--hex)}
+.hex b{position:relative;color:#fff;font:800 17px var(--f-h)}
+.hex svg{position:relative;width:24px;height:24px;color:#fff}
+.txt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.ar{color:var(--navy);font:800 16px/1.5 var(--f-ar)}
+.tname{color:var(--navy);font:800 16.5px/1.45 var(--f-h),var(--f-ar)}
+.en{align-self:stretch;color:var(--ink3);font:600 12.5px/1.45 var(--f-b);text-align:right}
+.meta{color:var(--ink3);font:700 12.5px/1.5 var(--f-ar)}
+.state{display:none;align-items:center;gap:4px;margin-top:4px;padding:2px 9px;border-radius:99px;background:#e6f7f0;color:#08774f;font:700 11.5px var(--f-ar)}
+.state.on{display:inline-flex}
+.state svg{width:12px;height:12px}
+.go{flex:none;color:var(--ink3)}
+.go svg{display:block;width:20px;height:20px}
+footer{color:var(--ink3);font:600 12.5px/1.9 var(--f-ar);text-align:center}
+.sheet-bg{position:fixed;inset:0;z-index:10;display:flex;align-items:flex-end;justify-content:center;background:rgba(11,22,64,.5)}
+.sheet{width:100%;max-width:480px;padding:20px 20px calc(20px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#fff}
+.sheet h3{margin:0 0 12px;color:var(--navy);font:800 18px var(--f-ar)}
+.sheet ol{display:grid;gap:10px;margin:0 0 12px;padding:0;list-style:none}
+.sheet li{display:flex;align-items:center;gap:10px;color:var(--ink);font:700 15px/1.5 var(--f-ar)}
+.sheet li span{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--navy);color:#fff;font:800 12.5px var(--f-h);box-shadow:inset 0 -2px 0 var(--orange)}
+.sheet li svg{width:19px;height:19px;color:var(--blue)}
+.sheet p{margin:0 0 14px;color:var(--ink2);font:600 13.5px/1.8 var(--f-ar)}
+.sheet button{width:100%;min-height:50px;border:0;border-radius:14px;background:linear-gradient(110deg,var(--navy),var(--navy3));color:#fff;font:800 16px var(--f-ar);box-shadow:inset 0 -3px 0 var(--orange);cursor:pointer}
+.hidden{display:none!important}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="hero">
+    <a class="back" href="../">&rarr; كل المدرسين</a>
+    <div class="top">
+      <span class="cap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.6V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.4"/><path d="M22 9.5V15"/></svg></span>
+      <div class="k">الكتب التفاعلية<b dir="auto">Dr. Alaa Sabra</b></div>
+    </div>
+    <p class="lead">اختر الفصل وأدخل كود التفعيل مرة واحدة على جهازك. إذا كان كودك يفتح كل الفصول ستفتح بقية الفصول تلقائياً.</p>
+  </header>
+
+  <main class="body">
+  <section id="install" class="install hidden">
+    <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7.5v6"/><path d="m9.5 11 2.5 2.5 2.5-2.5"/></svg></span>
+    <div>
+      <b>ثبّت التطبيق على موبايلك</b>
+      <span>افتح الكتب من أيقونة على الشاشة الرئيسية مثل أي تطبيق.</span>
+    </div>
+    <button id="install-btn" type="button">تثبيت</button>
+  </section>
+
+  <section class="subject">
+    <div class="unit"><span class="uno" dir="ltr">MATH 1050</span><span class="ut"><bdi>Math</bdi></span><span class="cnt">3 فصول</span></div>
+    <div class="list">
+      <a class="ch" href="math/math1050-ch2/">
+        <span class="hex"><b>2</b></span>
+        <span class="txt">
+          <span class="ar">النهايات والاتصال</span>
+          <span class="en" dir="ltr">Limits and Continuity</span>
+          <span class="state" data-code="DR-ALAA-SABRA-MATH1050-CH2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>مفعّل على هذا الجهاز</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></span>
+      </a>
+      <a class="ch" href="math/math1050-ch3/">
+        <span class="hex"><b>3</b></span>
+        <span class="txt">
+          <span class="ar">المشتقات وطرق الاشتقاق</span>
+          <span class="en" dir="ltr">Derivatives and Differentiation Techniques</span>
+          <span class="state" data-code="DR-ALAA-SABRA-MATH1050-CH3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>مفعّل على هذا الجهاز</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></span>
+      </a>
+      <a class="ch" href="math/math1050-ch4/">
+        <span class="hex"><b>4</b></span>
+        <span class="txt">
+          <span class="ar">تطبيقات التفاضل</span>
+          <span class="en" dir="ltr">Applications of Differentiation</span>
+          <span class="state" data-code="DR-ALAA-SABRA-MATH1050-CH4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>مفعّل على هذا الجهاز</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></span>
+      </a>
+    </div>
+  </section>
+  <section class="subject">
+    <div class="unit"><span class="uno" dir="ltr">PHYS 1010</span><span class="ut"><bdi>Physics</bdi></span><span class="cnt">4 فصول</span></div>
+    <div class="list">
+      <a class="ch" href="physics/phys1010-ch2/">
+        <span class="hex"><b>2</b></span>
+        <span class="txt">
+          <span class="ar">المرونة</span>
+          <span class="en" dir="ltr">Elasticity</span>
+          <span class="state" data-code="DR-ALAA-SABRA-PHYS1010-CH2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>مفعّل على هذا الجهاز</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></span>
+      </a>
+      <a class="ch" href="physics/phys1010-ch3/">
+        <span class="hex"><b>3</b></span>
+        <span class="txt">
+          <span class="ar">ميكانيكا الموائع</span>
+          <span class="en" dir="ltr">Fluid Mechanics</span>
+          <span class="state" data-code="DR-ALAA-SABRA-PHYS1010-CH3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>مفعّل على هذا الجهاز</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></span>
+      </a>
+      <a class="ch" href="physics/phys1010-ch4/">
+        <span class="hex"><b>4</b></span>
+        <span class="txt">
+          <span class="ar">الحرارة والقانون الأول للديناميكا الحرارية</span>
+          <span class="en" dir="ltr">Temperature, Heat and the First Law</span>
+          <span class="state" data-code="DR-ALAA-SABRA-PHYS1010-CH4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>مفعّل على هذا الجهاز</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></span>
+      </a>
+      <a class="ch" href="physics/phys1010-ch5/">
+        <span class="hex"><b>5</b></span>
+        <span class="txt">
+          <span class="ar">الموجات والصوت</span>
+          <span class="en" dir="ltr">Waves and Sound</span>
+          <span class="state" data-code="DR-ALAA-SABRA-PHYS1010-CH5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>مفعّل على هذا الجهاز</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    
+    <div>كود التفعيل يعمل على جهاز واحد فقط</div>
+  </footer>
+  </main>
+</div>
+
+<div id="ios-sheet" class="sheet-bg hidden">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ios-title">
+    <h3 id="ios-title">تثبيت التطبيق على الآيفون</h3>
+    <ol>
+      <li><span>1</span>اضغط زر المشاركة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> أسفل الشاشة</li>
+      <li><span>2</span>اختر «إضافة إلى الشاشة الرئيسية»</li>
+      <li><span>3</span>افتح التطبيق من الأيقونة الجديدة، ثم أدخل كودك هناك</li>
+    </ol>
+    <p>إذا فتحت الرابط من داخل واتساب أو تطبيق آخر، افتحه في Safari أولاً.</p>
+    <button id="sheet-close" type="button">تمام</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var ROOT = "../";
+  var standalone = navigator.standalone === true || Boolean(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register(ROOT + 'sw.js', { scope: ROOT }).catch(function () {});
+
+  var box = document.getElementById('install');
+  var sheet = document.getElementById('ios-sheet');
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    if (!standalone) box.classList.remove('hidden');
+  });
+  window.addEventListener('appinstalled', function () {
+    deferred = null;
+    box.classList.add('hidden');
+  });
+  if (ios && !standalone) box.classList.remove('hidden');
+  document.getElementById('install-btn').addEventListener('click', function () {
+    if (deferred) {
+      var ev = deferred;
+      deferred = null;
+      ev.prompt();
+      ev.userChoice.then(function (c) { if (c && c.outcome === 'accepted') box.classList.add('hidden'); }, function () {});
+      return;
+    }
+    sheet.classList.remove('hidden');
+  });
+  document.getElementById('sheet-close').addEventListener('click', function () { sheet.classList.add('hidden'); });
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.classList.add('hidden'); });
+
+  var saved = [];
+  try { for (var i = 0; i < localStorage.length; i++) saved.push(localStorage.key(i)); } catch (_) {}
+  var marks = document.querySelectorAll('.state[data-code]');
+  for (var m = 0; m < marks.length; m++) {
+    if (saved.indexOf('__bs_v1_lic_' + marks[m].getAttribute('data-code')) !== -1) marks[m].classList.add('on');
+  }
+})();
+</script>
+</body>
+</html>
