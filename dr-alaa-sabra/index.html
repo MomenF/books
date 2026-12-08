@@ -78,15 +78,7 @@ body{background:#dfe4f1;color:var(--ink);font-family:var(--f-ar);-webkit-tap-hig
 .go{flex:none;color:var(--ink3)}
 .go svg{display:block;width:20px;height:20px}
 footer{color:var(--ink3);font:600 12.5px/1.9 var(--f-ar);text-align:center}
-.sheet-bg{position:fixed;inset:0;z-index:10;display:flex;align-items:flex-end;justify-content:center;background:rgba(11,22,64,.5)}
-.sheet{width:100%;max-width:480px;padding:20px 20px calc(20px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#fff}
-.sheet h3{margin:0 0 12px;color:var(--navy);font:800 18px var(--f-ar)}
-.sheet ol{display:grid;gap:10px;margin:0 0 12px;padding:0;list-style:none}
-.sheet li{display:flex;align-items:center;gap:10px;color:var(--ink);font:700 15px/1.5 var(--f-ar)}
-.sheet li span{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--navy);color:#fff;font:800 12.5px var(--f-h);box-shadow:inset 0 -2px 0 var(--orange)}
-.sheet li svg{width:19px;height:19px;color:var(--blue)}
-.sheet p{margin:0 0 14px;color:var(--ink2);font:600 13.5px/1.8 var(--f-ar)}
-.sheet button{width:100%;min-height:50px;border:0;border-radius:14px;background:linear-gradient(110deg,var(--navy),var(--navy3));color:#fff;font:800 16px var(--f-ar);box-shadow:inset 0 -3px 0 var(--orange);cursor:pointer}
+.parts{display:grid;gap:18px}
 .part{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:var(--sh1);animation:rise .7s var(--ease) .2s both}
 .part-head{position:relative;display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(110deg,var(--sc),var(--sc2));color:#fff;overflow:hidden}
 .part-head::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:18px 18px;pointer-events:none}
@@ -184,6 +176,24 @@ footer{color:var(--ink3);font:600 12.5px/1.9 var(--f-ar);text-align:center}
 .g-note{margin:12px 0 0;color:var(--ink3);font:600 12px/1.7 var(--f-ar);text-align:center}
 .hidden{display:none!important}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* laptop and tablet: full-width header, content in a centered column, subjects side by side */
+@media (min-width:720px){
+#app{max-width:none;box-shadow:none}
+.hero{border-radius:0;padding:calc(36px + env(safe-area-inset-top)) max(28px,calc(50% - 540px)) 44px}
+.hero::after{left:max(24px,calc(50% - 540px));width:110px;height:170px}
+.cap{width:60px;height:60px}
+.cap svg{width:32px;height:32px}
+.k{font-size:15px}
+.k b{font-size:32px}
+.lead{max-width:62ch;font-size:15px}
+.body{gap:24px;padding:32px max(28px,calc(50% - 540px)) calc(40px + env(safe-area-inset-bottom))}
+#teachers{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.parts{grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:24px;align-items:start}
+.parts.one .part-list{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+.guide-bg{align-items:center;padding:24px}
+.guide{max-width:440px;border-radius:24px}
+}
+@media (hover:hover){.ch{transition:transform .15s,box-shadow .15s}.ch:hover{transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(11,22,64,.55)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -208,6 +218,7 @@ footer{color:var(--ink3);font:600 12.5px/1.9 var(--f-ar);text-align:center}
     <button id="install-btn" type="button">تثبيت</button>
   </section>
 
+  <div class="parts">
   <section class="part" style="--sc:#2f5bff;--sc2:#1ebbf0;--st:#f2f6ff;--sl:#d6e1ff">
     <div class="part-head">
       <span class="part-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5H7l5 7-5 7h11"/></svg></span>
@@ -305,6 +316,7 @@ footer{color:var(--ink3);font:600 12.5px/1.9 var(--f-ar);text-align:center}
       </a>
     </div>
   </section>
+  </div>
 
   <footer>
     
@@ -443,10 +455,11 @@ footer{color:var(--ink3);font:600 12.5px/1.9 var(--f-ar);text-align:center}
   // ----- install button
   var box = document.getElementById('install');
   var deferred = null;
+  // the app card is for phones; on a laptop the books open in the browser
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferred = e;
-    if (!standalone) box.classList.remove('hidden');
+    if (!standalone && (ios || android)) box.classList.remove('hidden');
   });
   window.addEventListener('appinstalled', function () {
     deferred = null;
