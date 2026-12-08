@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="BookSecure" />
+  <meta name="apple-mobile-web-app-title" content="Dr. Alaa Sabra" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#0b1640" />
   <title>الحرارة والقانون الأول للديناميكا الحرارية</title>
-  <link rel="manifest" href="../../../manifest.webmanifest" />
+  <link rel="manifest" href="../../manifest.webmanifest" />
   <link rel="icon" type="image/png" href="../../../icon-192.png" />
   <link rel="apple-touch-icon" href="../../../apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -130,6 +130,7 @@
             <li><span>2</span>اختر «إضافة إلى الشاشة الرئيسية»</li>
             <li><span>3</span>افتح التطبيق من الأيقونة الجديدة</li>
           </ol>
+          <a class="btn-sub" href="../../#guide">▶ شوف الشرح خطوة بخطوة</a>
           <button id="skip-install" class="link-btn" type="button">المتابعة في المتصفح بدون تثبيت</button>
         </div>
         <div id="msg-box" class="msg"></div>
@@ -153,7 +154,7 @@
     const BS_PRODUCT = "DR-ALAA-SABRA-PHYS1010-CH4";
     const BS_SUPPORT = "";
     const BS_GRACE_DAYS = 365;
-    const BS_APP = {"root":"../../../","back":"../../","name":"BookSecure","scope":"dr-alaa-sabra"};
+    const BS_APP = {"root":"../../../","back":"../../","name":"Dr. Alaa Sabra","scope":"dr-alaa-sabra","manifest":"../../manifest.webmanifest"};
     const LS_DEVICE = '__bs_v1_device_id';
     const LS_LIC = '__bs_v1_lic_' + BS_PRODUCT;
     const LS_KEYS = '__bs_v1_keys|' + BS_SERVER + (BS_APP && BS_APP.scope ? '|' + BS_APP.scope : '');
@@ -646,7 +647,7 @@
           for (var name in attrs) el.setAttribute(name, attrs[name]);
           head.appendChild(el);
         };
-        if (!document.querySelector('link[rel="manifest"]')) addTag('link', { rel: 'manifest', href: C.root + 'manifest.webmanifest' });
+        if (!document.querySelector('link[rel="manifest"]')) addTag('link', { rel: 'manifest', href: C.manifest || C.root + 'manifest.webmanifest' });
         if (!document.querySelector('link[rel~="icon"]')) addTag('link', { rel: 'icon', type: 'image/png', href: C.root + 'icon-192.png' });
         if (!document.querySelector('link[rel="apple-touch-icon"]')) addTag('link', { rel: 'apple-touch-icon', href: C.root + 'apple-touch-icon.png' });
         addTag('meta', { name: 'apple-mobile-web-app-capable', content: 'yes' });
@@ -676,6 +677,7 @@
         fatal: FATAL,
         definitive: DEFINITIVE,
         root: BS_APP ? BS_APP.root : '',
+        manifest: BS_APP ? BS_APP.manifest : '',
         library: BS_APP ? BS_APP.back : '',
         appName: BS_APP ? BS_APP.name : '',
       }).replace(/</g, '\\u003c');
