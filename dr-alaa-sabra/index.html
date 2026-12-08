@@ -87,6 +87,20 @@ footer{color:var(--ink3);font:600 12.5px/1.9 var(--f-ar);text-align:center}
 .sheet li svg{width:19px;height:19px;color:var(--blue)}
 .sheet p{margin:0 0 14px;color:var(--ink2);font:600 13.5px/1.8 var(--f-ar)}
 .sheet button{width:100%;min-height:50px;border:0;border-radius:14px;background:linear-gradient(110deg,var(--navy),var(--navy3));color:#fff;font:800 16px var(--f-ar);box-shadow:inset 0 -3px 0 var(--orange);cursor:pointer}
+.part{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:var(--sh1);animation:rise .7s var(--ease) .2s both}
+.part-head{position:relative;display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(110deg,var(--sc),var(--sc2));color:#fff;overflow:hidden}
+.part-head::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:18px 18px;pointer-events:none}
+.part-ic{position:relative;z-index:1;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3)}
+.part-ic svg{width:24px;height:24px}
+.part-t{position:relative;z-index:1;flex:1;min-width:0}
+.part-t b{display:block;font:800 19px/1.25 var(--f-h)}
+.part-t small{display:block;margin-top:2px;opacity:.92;font:700 12.5px/1.4 var(--f-ar)}
+.part-t small bdi{font-family:var(--f-h);letter-spacing:.6px}
+.part-list{display:grid;gap:10px;padding:12px;background:var(--st)}
+.part .ch{border-color:var(--sl);border-right-color:var(--sc)}
+.part .hex::before{background:linear-gradient(150deg,var(--sc2),var(--sc))}
+.free-tag{display:inline-block;margin-inline-start:6px;padding:2px 8px;border-radius:6px;background:#0e9f6e;color:#fff;font:800 10.5px/1.5 var(--f-h);letter-spacing:1.4px;vertical-align:2px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
+.free-note{margin-top:4px;color:#08774f;font:700 11.5px var(--f-ar)}
 .hidden{display:none!important}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -113,9 +127,21 @@ footer{color:var(--ink3);font:600 12.5px/1.9 var(--f-ar);text-align:center}
     <button id="install-btn" type="button">تثبيت</button>
   </section>
 
-  <section class="subject">
-    <div class="unit"><span class="uno" dir="ltr">MATH 1050</span><span class="ut"><bdi>Math</bdi></span><span class="cnt">3 فصول</span></div>
-    <div class="list">
+  <section class="part" style="--sc:#2f5bff;--sc2:#1ebbf0;--st:#f2f6ff;--sl:#d6e1ff">
+    <div class="part-head">
+      <span class="part-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5H7l5 7-5 7h11"/></svg></span>
+      <div class="part-t"><b dir="auto">Math</b><small><bdi>MATH 1050</bdi> · 4 فصول · فصل مجاني</small></div>
+    </div>
+    <div class="part-list">
+      <a class="ch" href="math/math1050-ch1/">
+        <span class="hex"><b>1</b></span>
+        <span class="txt">
+          <span class="ar">الدوال الحقيقية<span class="free-tag">FREE</span></span>
+          <span class="en" dir="ltr">Real-Valued Functions</span>
+          <span class="free-note">مفتوح للجميع بدون كود</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></span>
+      </a>
       <a class="ch" href="math/math1050-ch2/">
         <span class="hex"><b>2</b></span>
         <span class="txt">
@@ -145,9 +171,21 @@ footer{color:var(--ink3);font:600 12.5px/1.9 var(--f-ar);text-align:center}
       </a>
     </div>
   </section>
-  <section class="subject">
-    <div class="unit"><span class="uno" dir="ltr">PHYS 1010</span><span class="ut"><bdi>Physics</bdi></span><span class="cnt">4 فصول</span></div>
-    <div class="list">
+  <section class="part" style="--sc:#ea580c;--sc2:#f59e0b;--st:#fff6ed;--sl:#fed7aa">
+    <div class="part-head">
+      <span class="part-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></span>
+      <div class="part-t"><b dir="auto">Physics</b><small><bdi>PHYS 1010</bdi> · 5 فصول · فصل مجاني</small></div>
+    </div>
+    <div class="part-list">
+      <a class="ch" href="physics/phys1010-ch1/">
+        <span class="hex"><b>1</b></span>
+        <span class="txt">
+          <span class="ar">الوحدات والأبعاد<span class="free-tag">FREE</span></span>
+          <span class="en" dir="ltr">Units and Dimensions</span>
+          <span class="free-note">مفتوح للجميع بدون كود</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></span>
+      </a>
       <a class="ch" href="physics/phys1010-ch2/">
         <span class="hex"><b>2</b></span>
         <span class="txt">
