@@ -8,193 +8,138 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="د. علاء صبرة" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#FFF9F0" />
+  <meta name="theme-color" content="#0b1640" />
   <title>الموجات والصوت</title>
   <link rel="manifest" href="../../manifest.webmanifest" />
   <link rel="icon" type="image/png" href="../../icon-192.png" />
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Sora:wght@700;800&display=swap" />
   <style>
     :root{
       color-scheme:light;
-      --bg:#FFF9F0; --page:#F4EDE1; --ink:#1E1B3A; --ink-2:#4A4766; --ink-3:#8A86A3; --line:#ECE5D8; --line-2:#DDD5C6;
-      --blue:#3B82F6; --blue-d:#1D4ED8; --blue-s:#DBEAFE;
-      --pink:#EC4899; --pink-d:#BE185D; --pink-s:#FCE7F3;
-      --green:#22C55E; --green-d:#15803D; --green-s:#DCFCE7;
-      --yellow:#FACC15; --yellow-d:#CA8A04; --yellow-s:#FEF9C3;
-      --violet:#8B5CF6; --violet-d:#6D28D9; --violet-s:#EDE9FE;
-      --orange:#F97316; --orange-d:#C2410C; --orange-s:#FFEDD5;
-      --teal:#14B8A6;
-      --bad:#EF4444; --bad-d:#B91C1C; --bad-s:#FEE2E2;
-      --c:#6366F1; --c2:#EC4899; --cd:#4338CA; --cs:#EEF2FF; --hl:#C7D2FE; --on:#FFFFFF;
-      --f-display:"Baloo Bhaijaan 2","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
-      --f-brand:"Aref Ruqaa","Noto Naskh Arabic",serif;
-      --f-read:"Noto Naskh Arabic","Traditional Arabic","Times New Roman",serif;
-      --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.56,.64,1);
-      --star:polygon(50% 0,64.64% 14.64%,85.36% 14.64%,85.36% 35.36%,100% 50%,85.36% 64.64%,85.36% 85.36%,64.64% 85.36%,50% 100%,35.36% 85.36%,14.64% 85.36%,14.64% 64.64%,0 50%,14.64% 35.36%,14.64% 14.64%,35.36% 14.64%);
+      --navy:#0b1640;--navy2:#13277a;--navy3:#1d3aa8;--blue:#2f5bff;--cyan:#1ebbf0;--orange:#ffb020;
+      --ink:#0b1640;--ink2:#3d4a73;--ink3:#7d88a8;--line:#e3e8f4;--line2:#cfd7ea;--bg:#f3f5fb;
+      --red-d:#b4232a;--red-s:#fdeeee;--cs:#eef3ff;--cb:#cfdcff;--cd:#1d3aa8;
+      --f-h:"Sora","Plus Jakarta Sans",system-ui,sans-serif;
+      --f-ar:"Cairo","Segoe UI",Tahoma,sans-serif;
+      --ease:cubic-bezier(.2,.8,.2,1);
+      --sh1:0 1px 2px rgba(11,22,64,.06),0 6px 18px -10px rgba(11,22,64,.28);
     }
     *{box-sizing:border-box}
-    html,body{height:100%;margin:0}
-    body{background:var(--page);color:var(--ink);font-family:var(--f-display);direction:rtl;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
-    button{font:inherit;color:inherit}
-    #app{position:relative;min-height:100%;height:100dvh;max-width:480px;margin:0 auto;background:var(--bg);overflow-y:auto;overflow-x:hidden;isolation:isolate;display:flex;flex-direction:column}
-    @media (min-width:520px){#app{box-shadow:0 0 0 1px var(--line-2),0 30px 80px -20px rgba(80,60,30,.25)}}
-    #app::before{content:"";position:fixed;inset:-35%;z-index:0;pointer-events:none;
-      background:radial-gradient(circle at 22% 18%,rgba(236,72,153,.16),transparent 30%),radial-gradient(circle at 82% 26%,rgba(59,130,246,.17),transparent 32%),radial-gradient(circle at 26% 78%,rgba(250,204,21,.22),transparent 30%),radial-gradient(circle at 78% 82%,rgba(34,197,94,.15),transparent 30%),radial-gradient(circle at 50% 50%,rgba(139,92,246,.10),transparent 36%);
-      animation:mesh 38s linear infinite}
-    @keyframes mesh{to{transform:rotate(360deg)}}
-    .sky{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-    .sh{position:absolute;opacity:.34;animation:floaty var(--d,18s) ease-in-out infinite alternate}
-    .sh.star{clip-path:var(--star)}
-    .sh.dot{border-radius:50%}
-    .sh.ring{border-radius:50%;background:none!important;border:4px solid var(--col)}
-    .sh.sq{border-radius:28%}
-    @keyframes floaty{0%{transform:translate(0,0) rotate(0) scale(1)}100%{transform:translate(12px,-20px) rotate(45deg) scale(1.06)}}
+    html,body{min-height:100%;margin:0}
+    body{background:#dfe4f1;color:var(--ink);font-family:var(--f-ar);-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+    button,input{font:inherit;color:inherit}
+    #app{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;max-width:480px;margin:0 auto;background:var(--bg);isolation:isolate}
+    #app::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(47,91,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(47,91,255,.045) 1px,transparent 1px);background-size:22px 22px}
+    @media (min-width:520px){#app{box-shadow:0 0 0 1px var(--line2),0 30px 80px -30px rgba(11,22,64,.35)}}
 
-    .gate{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 18px;gap:12px;text-align:center}
-    .gate.has-back{padding-top:64px}
-    .back-link{position:absolute;top:14px;right:16px;z-index:2;font-size:14px;font-weight:800;color:var(--cd);text-decoration:none;background:var(--cs);border:1.5px solid var(--hl);padding:5px 12px;border-radius:999px}
-    .hero-m{position:relative;width:136px;height:136px;display:grid;place-items:center;animation:popIn .85s var(--spring) both;flex:none}
-    .mascot{width:96px;height:96px;position:relative;z-index:2;overflow:visible}
-    .mascot .mbody{transform-origin:60px 100px;transform-box:view-box;animation:mwave 2.2s ease-in-out infinite}
-    .mascot .eyes{transform-origin:60px 52px;transform-box:view-box;animation:blink 4.2s infinite}
-    .mascot .shadow{transform-origin:60px 112px;transform-box:view-box;animation:mshadow 2.2s ease-in-out infinite}
-    .orb{position:absolute;inset:0;border-radius:50%;border:2.5px dashed rgba(139,92,246,.35);animation:spin 22s linear infinite}
-    .orb.o2{inset:13px;border:2.5px dotted rgba(236,72,153,.35);animation-duration:16s;animation-direction:reverse}
-    .orb i{position:absolute;width:12px;height:12px;border-radius:50%;top:-7px;left:calc(50% - 6px)}
-    .orb i:nth-child(2){top:auto;bottom:-7px}
-    @keyframes spin{to{transform:rotate(360deg)}}
-    @keyframes popIn{from{opacity:0;transform:scale(.45) rotate(-14deg)}to{opacity:1;transform:none}}
-    @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-    @keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
-    @keyframes mwave{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}50%{transform:rotate(5deg)}75%{transform:rotate(-3deg)}}
-    @keyframes mshadow{0%,100%{transform:scaleX(1);opacity:.22}50%{transform:scaleX(.84);opacity:.14}}
-    @keyframes gshift{to{background-position:200% center}}
-    @keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+    .hero{position:relative;overflow:hidden;padding:calc(24px + env(safe-area-inset-top)) 22px 28px;border-radius:0 0 28px 28px;background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 60%,var(--navy3) 100%);color:#fff;box-shadow:0 20px 40px -24px rgba(11,22,64,.8)}
+    .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;-webkit-mask:linear-gradient(180deg,#000,transparent 85%);mask:linear-gradient(180deg,#000,transparent 85%)}
+    .hero::after{content:"";position:absolute;top:-10px;right:28px;width:96px;height:150px;background:linear-gradient(115deg,transparent 0 22%,var(--blue) 22% 38%,transparent 38% 46%,var(--cyan) 46% 60%,transparent 60% 68%,var(--orange) 68% 80%,transparent 80%)}
+    .top{position:relative;z-index:1;display:flex;align-items:center;gap:10px;animation:rise .6s var(--ease) both}
+    .cap{flex:none;display:grid;place-items:center;width:44px;height:44px;border:2px solid rgba(30,187,240,.8);border-radius:50%}
+    .cap svg{width:24px;height:24px}
+    .k{font:700 10.5px/1.4 var(--f-h);letter-spacing:2.6px;color:#9fb6ff;text-transform:uppercase}
+    .k b{display:block;color:#fff;font-size:13px;letter-spacing:.6px}
+    .title{position:relative;z-index:1;margin-top:24px;animation:rise .7s var(--ease) .1s both}
+    .ch{display:inline-block;padding:6px 10px;border-radius:6px;background:var(--orange);color:var(--navy);font:800 11px/1 var(--f-h);letter-spacing:2.4px;text-transform:uppercase}
+    .title h1{margin:14px 0 6px;font:800 30px/1.15 var(--f-h);letter-spacing:-.5px;overflow-wrap:break-word}
+    .title .ar{display:block;margin-top:4px;color:#ffd27a;font:700 17px/1.6 var(--f-ar)}
+    .dr{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:6px 14px 6px 8px;border:1px solid rgba(255,255,255,.2);border-radius:99px;background:rgba(255,255,255,.1);font:800 13px var(--f-h);animation:rise .7s var(--ease) .2s both}
+    .dr i{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(255,176,32,.25)}
 
-    .badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--violet-d);background:var(--violet-s);border:1.5px solid #DDD6FE;padding:4px 13px;border-radius:999px;animation:rise .6s var(--ease) .1s both}
-    .badge svg{width:14px;height:14px;flex:none}
-    h1{margin:2px 0 0;font-family:var(--f-brand),var(--f-display);font-weight:700;font-size:clamp(24px,6vw,32px);line-height:1.4;background:linear-gradient(90deg,#EC4899,#8B5CF6,#3B82F6,#14B8A6,#EC4899);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gshift 7s linear infinite,rise .7s var(--ease) .18s both;filter:drop-shadow(0 3px 0 rgba(139,92,246,.12));max-width:24ch;text-wrap:balance}
-    .kicker{margin:0;font-size:13.5px;font-weight:700;color:var(--ink-3);letter-spacing:.2px;animation:rise .7s var(--ease) .14s both}
-    .sub{margin:0;color:var(--ink-2);font-family:var(--f-read);font-size:15.5px;line-height:1.85;max-width:34ch;animation:rise .7s var(--ease) .25s both}
-
-    .card{width:100%;max-width:390px;background:#fff;border:2px solid var(--line);border-radius:26px;padding:20px 18px 18px;box-shadow:0 7px 0 var(--line),0 18px 40px -18px rgba(74,71,102,.22);text-align:start;animation:rise .7s var(--spring) .32s both}
-    label{display:block;font-size:14.5px;font-weight:800;margin-bottom:8px;color:var(--ink-2)}
-    .key-wrap{position:relative;display:flex;align-items:center}
-    input{
-      width:100%;height:56px;padding:0 68px;font-family:"Consolas","SFMono-Regular","Courier New",monospace;font-size:21px;font-weight:800;letter-spacing:2.5px;
-      text-align:center;direction:ltr;background:#FFFDF9;color:var(--ink);border:2px solid var(--line-2);border-radius:18px;outline:none;text-transform:uppercase;
-      box-shadow:0 4px 0 var(--line-2);transition:border-color .2s,box-shadow .2s,background .2s;-webkit-user-select:text;user-select:text
-    }
-    input::placeholder{color:#C5BCAE;letter-spacing:3px;font-weight:600}
-    input:focus{background:#fff;border-color:var(--c);box-shadow:0 4px 0 var(--hl),0 0 0 4px var(--cs)}
-    .paste-btn{
-      position:absolute;left:7px;top:50%;transform:translateY(-50%);height:40px;padding:0 12px;border:1.5px solid var(--hl);border-radius:12px;
-      background:var(--cs);color:var(--cd);font-family:var(--f-display);font-size:13.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
-      transition:background .15s,transform .1s
-    }
-    .paste-btn:hover{background:#E0E7FF}
+    .body{flex:1;display:grid;align-content:start;gap:14px;padding:20px 18px calc(24px + env(safe-area-inset-bottom))}
+    .card{padding:18px 16px 16px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--sh1);animation:rise .7s var(--ease) .25s both}
+    .lock-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+    .lock-ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(110deg,var(--navy),var(--navy3));color:#fff;box-shadow:inset 0 -3px 0 var(--orange)}
+    .lock-ic svg{width:20px;height:20px}
+    .lock-head b{display:block;color:var(--navy);font:800 16px/1.45 var(--f-ar)}
+    .lock-head p{margin:2px 0 0;color:var(--ink2);font:600 13.5px/1.7 var(--f-ar)}
+    .lbl{display:block;margin-bottom:8px;color:var(--ink2);font:700 13px var(--f-ar)}
+    .key-wrap{position:relative}
+    input{width:100%;height:56px;padding:0 66px;border:1.5px solid var(--line2);border-radius:14px;outline:none;background:#f7f9ff;color:var(--navy);font:800 21px var(--f-h);letter-spacing:4px;text-align:center;text-transform:uppercase;direction:ltr;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-user-select:text;user-select:text}
+    input::placeholder{color:#b8c2dc;font-weight:700;letter-spacing:5px}
+    input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(47,91,255,.12)}
+    .paste-btn{position:absolute;top:50%;left:7px;transform:translateY(-50%);height:42px;padding:0 13px;border:1px solid var(--cb);border-radius:10px;background:var(--cs);color:var(--cd);font:700 13.5px var(--f-ar);cursor:pointer}
     .paste-btn:active{transform:translateY(-50%) scale(.96)}
-    .btn-submit{
-      position:relative;overflow:hidden;width:100%;min-height:54px;margin-top:14px;padding:12px 18px;border:0;border-radius:18px;cursor:pointer;
-      background:linear-gradient(135deg,var(--c),var(--c2));color:var(--on);font-family:var(--f-display);font-weight:800;font-size:18.5px;
-      box-shadow:0 6px 0 var(--cd),0 14px 24px -10px var(--c);transition:transform .12s,box-shadow .12s,filter .2s
-    }
-    .btn-submit::after{content:"";position:absolute;top:0;bottom:0;width:36%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite}
-    .btn-submit:hover:not(:disabled){filter:brightness(1.03)}
-    .btn-submit:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 var(--cd)}
-    .btn-submit:disabled{filter:grayscale(1);opacity:.55;cursor:not-allowed;box-shadow:none}
-    .btn-submit:disabled::after{display:none}
-
-    .msg{margin-top:12px;padding:11px 14px;border-radius:16px;font-family:var(--f-read);font-size:14.5px;font-weight:600;line-height:1.75;text-align:center;display:none}
-    .msg.err{display:block;background:var(--bad-s);color:var(--bad-d);border:2px solid #FECACA}
-    .msg.info{display:block;background:var(--cs);color:var(--cd);border:2px solid var(--hl)}
-
-    .install-title{font-size:18px;font-weight:800;color:var(--cd);margin-bottom:6px}
-    .install p{margin:0 0 10px;font-family:var(--f-read);font-size:14.5px;line-height:1.8;color:var(--ink-2)}
-    .install ol{margin:0 0 12px;padding-inline-start:22px;font-size:15px;font-weight:700;line-height:2;color:var(--ink)}
-    .install ol svg{width:18px;height:18px;vertical-align:-3px;color:var(--blue-d)}
-    .link-btn{display:block;width:100%;margin-top:6px;padding:8px;border:0;background:none;color:var(--ink-3);font-size:13.5px;font-weight:700;text-decoration:underline;cursor:pointer}
-
-    .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:2px;animation:rise .7s var(--ease) .45s both}
-    .pills span{font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:99px}
-    .pills span:nth-child(1){background:var(--blue-s);color:var(--blue-d)}
-    .pills span:nth-child(2){background:var(--green-s);color:var(--green-d)}
-
-    .foot{margin-top:4px;font-size:13px;font-weight:700;color:var(--ink-3);text-align:center;line-height:1.6}
+    .btn-main{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:12px;border:0;border-radius:14px;background:linear-gradient(110deg,var(--navy) 0%,var(--navy3) 100%);color:#fff;font:800 17px var(--f-ar);cursor:pointer;box-shadow:0 8px 18px -10px rgba(11,22,64,.7),inset 0 -3px 0 var(--orange);transition:transform .12s}
+    .btn-main::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:36%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:shine 4s ease-in-out infinite}
+    .btn-main:active:not(:disabled){transform:translateY(2px) scale(.99)}
+    .btn-main:disabled{opacity:.6;cursor:not-allowed}
+    .btn-main:disabled::after{display:none}
+    .btn-sub{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:10px;border:1px solid var(--line2);border-radius:14px;background:#fff;color:var(--navy);font:700 14.5px var(--f-ar);text-decoration:none}
+    .btn-sub svg{width:18px;height:18px;color:var(--blue)}
+    .msg{display:none;margin-top:12px;padding:11px 14px;border-radius:12px;font:600 14px/1.75 var(--f-ar);text-align:center}
+    .msg.err{display:block;border:1px solid #f6c9cb;background:var(--red-s);color:var(--red-d)}
+    .msg.info{display:block;border:1px solid var(--cb);background:var(--cs);color:var(--cd)}
+    .install-title{display:block;margin-bottom:6px;color:var(--navy);font:800 16px var(--f-ar)}
+    .install p{margin:0 0 12px;color:var(--ink2);font:600 13.5px/1.8 var(--f-ar)}
+    .install ol{display:grid;gap:9px;margin:0 0 6px;padding:0;list-style:none}
+    .install li{display:flex;align-items:center;gap:10px;color:var(--ink);font:700 14.5px/1.5 var(--f-ar)}
+    .install li span{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--navy);color:#fff;font:800 12px var(--f-h);box-shadow:inset 0 -2px 0 var(--orange)}
+    .install li svg{width:18px;height:18px;color:var(--blue)}
+    .link-btn{display:block;width:100%;margin-top:8px;padding:8px;border:0;background:none;color:var(--ink3);font:700 13px var(--f-ar);text-decoration:underline;cursor:pointer}
+    .notes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;list-style:none;animation:rise .7s var(--ease) .35s both}
+    .notes li{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink2);font:700 12.5px/1.35 var(--f-ar)}
+    .notes svg{flex:none;width:18px;height:18px;color:var(--blue)}
+    .notes li:nth-child(2) svg{color:var(--orange)}
+    .foot{color:var(--ink3);font:600 12.5px/1.6 var(--f-ar);text-align:center}
     .foot:empty{display:none}
     .hidden{display:none!important}
-    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+    @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    @keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   </style>
 </head>
 <body>
-  <div id="app" dir="rtl" lang="ar">
-    <div class="sky" aria-hidden="true">
-      <span class="sh star" style="left:6%;top:10%;width:24px;height:24px;background:#EC4899;--col:#EC4899;--d:15s"></span>
-      <span class="sh dot" style="left:87%;top:14%;width:18px;height:18px;background:#3B82F6;--col:#3B82F6;--d:18s"></span>
-      <span class="sh ring" style="left:9%;top:72%;width:22px;height:22px;--col:#14B8A6;--d:20s"></span>
-      <span class="sh star" style="left:85%;top:76%;width:26px;height:26px;background:#FACC15;--col:#FACC15;--d:16s"></span>
-      <span class="sh sq" style="left:12%;top:42%;width:15px;height:15px;background:#8B5CF6;--col:#8B5CF6;--d:22s"></span>
-      <span class="sh dot" style="left:88%;top:46%;width:14px;height:14px;background:#F97316;--col:#F97316;--d:14s"></span>
-    </div>
-
-    <main class="gate has-back">
-      <a class="back-link" href="../../">&rarr; كل الفصول</a>
-      <div class="hero-m" aria-hidden="true">
-        <span class="orb"><i style="background:#EC4899"></i><i style="background:#3B82F6"></i></span>
-        <span class="orb o2"><i style="background:#22C55E"></i><i style="background:#F97316"></i></span>
-        <svg class="mascot" viewBox="0 0 120 120">
-          <ellipse class="shadow" cx="60" cy="112" rx="30" ry="5" fill="#1E1B3A" opacity=".22"/>
-          <g class="mbody">
-            <polygon points="60.0,13.0 73.2,26.2 91.8,26.2 91.8,44.8 105.0,58.0 91.8,71.2 91.8,89.8 73.2,89.8 60.0,103.0 46.8,89.8 28.2,89.8 28.2,71.2 15.0,58.0 28.2,44.8 28.2,26.2 46.8,26.2" fill="#EAB308" stroke="#EAB308" stroke-width="7" stroke-linejoin="round" transform="translate(0 5)"/>
-            <polygon points="60.0,13.0 73.2,26.2 91.8,26.2 91.8,44.8 105.0,58.0 91.8,71.2 91.8,89.8 73.2,89.8 60.0,103.0 46.8,89.8 28.2,89.8 28.2,71.2 15.0,58.0 28.2,44.8 28.2,26.2 46.8,26.2" fill="#FACC15" stroke="#FACC15" stroke-width="7" stroke-linejoin="round"/>
-            <ellipse cx="46" cy="30" rx="10" ry="5" fill="#FEF9C3" opacity=".8" transform="rotate(-30 46 30)"/>
-            <circle cx="39" cy="64" r="6.5" fill="#FB7185" opacity=".55"/>
-            <circle cx="81" cy="64" r="6.5" fill="#FB7185" opacity=".55"/>
-            <g class="eyes">
-              <ellipse cx="48" cy="52" rx="5.2" ry="7.2" fill="#1E1B3A"/>
-              <ellipse cx="72" cy="52" rx="5.2" ry="7.2" fill="#1E1B3A"/>
-              <circle cx="50" cy="49" r="2" fill="#fff"/>
-              <circle cx="74" cy="49" r="2" fill="#fff"/>
-            </g>
-            <path d="M47 64 Q60 79 73 64" fill="none" stroke="#1E1B3A" stroke-width="3.6" stroke-linecap="round"/>
-          </g>
-        </svg>
+  <div id="app">
+    <header class="hero" dir="ltr">
+      <div class="top"><span class="cap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.6V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.4"/><path d="M22 9.5V15"/></svg></span><div class="k">GENERAL PHYSICS<b>PHYS 1010</b></div></div>
+      <div class="title">
+        <span class="ch">CHAPTER 5</span>
+        <h1 dir="auto">Waves and Sound</h1>
+        <bdi class="ar">الموجات والصوت</bdi>
       </div>
+      <div class="dr"><i></i>Dr. Alaa Sabra</div>
+    </header>
 
-      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>نسخة محمية بكود التفعيل</span>
-      <p class="kicker" dir="ltr">PHYS 1010 · Chapter 5 · Waves and Sound</p>
-      <h1>الموجات والصوت</h1>
-      <p class="sub" id="status-sub">أدخل مفتاح التفعيل الخاص بك لفتح الكتاب على هذا الجهاز.</p>
-
-      <div class="card">
+    <main class="body">
+      <section class="card">
+        <div class="lock-head">
+          <span class="lock-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
+          <div>
+            <b>نسخة محمية بكود التفعيل</b>
+            <p id="status-sub">أدخل كود التفعيل لفتح هذا الفصل على جهازك.</p>
+          </div>
+        </div>
         <form id="activate-form">
-          <label for="key-input">مفتاح التفعيل (٨ حروف وأرقام)</label>
+          <label class="lbl" for="key-input">كود التفعيل (8 حروف وأرقام)</label>
           <div class="key-wrap">
             <input id="key-input" type="text" placeholder="XXXXXXXX" autocomplete="off" spellcheck="false" autocapitalize="characters" required />
-            <button id="paste-btn" class="paste-btn" type="button" title="لصق مفتاح التفعيل">لصق</button>
+            <button id="paste-btn" class="paste-btn" type="button" title="لصق كود التفعيل">لصق</button>
           </div>
-          <button id="submit-btn" class="btn-submit" type="submit">تفعيل وفتح الكتاب</button>
+          <button id="submit-btn" class="btn-main" type="submit">تفعيل وفتح الفصل</button>
         </form>
         <div id="install-box" class="install hidden">
-          <div class="install-title">ثبّت التطبيق أولاً</div>
+          <b class="install-title">ثبّت التطبيق أولاً</b>
           <p>على الآيفون أضف التطبيق إلى الشاشة الرئيسية وافتحه من أيقونته، ثم أدخل الكود هناك حتى يبقى التفعيل محفوظاً داخل التطبيق.</p>
           <ol>
-            <li>اضغط زر المشاركة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></li>
-            <li>اختر «إضافة إلى الشاشة الرئيسية»</li>
-            <li>افتح التطبيق من الأيقونة الجديدة</li>
+            <li><span>1</span>اضغط زر المشاركة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></li>
+            <li><span>2</span>اختر «إضافة إلى الشاشة الرئيسية»</li>
+            <li><span>3</span>افتح التطبيق من الأيقونة الجديدة</li>
           </ol>
           <button id="skip-install" class="link-btn" type="button">المتابعة في المتصفح بدون تثبيت</button>
         </div>
         <div id="msg-box" class="msg"></div>
-      </div>
+        <a class="btn-sub" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="M4 6h.01"/><path d="M4 12h.01"/><path d="M4 18h.01"/></svg>كل الفصول</a>
+      </section>
 
-      <div class="pills">
-        <span>يُفعّل مرة واحدة على جهازك</span>
-        <span>يُحفظ تقدّمك تلقائياً</span>
-      </div>
+      <ul class="notes">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18h2"/></svg>يُفعّل مرة واحدة على جهازك</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4.5V9h4.5"/><path d="M12 8v4.2l2.8 1.8"/></svg>تقدّمك يُحفظ تلقائياً</li>
+      </ul>
       <div class="foot" id="support-foot"></div>
     </main>
   </div>
@@ -206,7 +151,7 @@
 
     const BS_SERVER = "https://alaa-books.srv832957.hstgr.cloud";
     const BS_PRODUCT = "PHYS1010-CH5";
-    const BS_SUPPORT = "WhatsApp: 01003860988";
+    const BS_SUPPORT = "";
     const BS_GRACE_DAYS = 365;
     const BS_APP = {"root":"../../","name":"د. علاء صبرة"};
     const LS_DEVICE = '__bs_v1_device_id';
@@ -272,7 +217,7 @@
 
     skipInstall.addEventListener('click', () => {
       showForm();
-      statusSub.textContent = 'أدخل مفتاح التفعيل الخاص بك لفتح الكتاب على هذا الجهاز.';
+      statusSub.textContent = 'أدخل كود التفعيل لفتح هذا الفصل على جهازك.';
       showMsg('تنبيه: التفعيل من المتصفح لا ينتقل إلى التطبيق إذا ثبّته لاحقاً.', 'info');
     });
 
@@ -737,7 +682,7 @@
     }
 
     async function decryptAndOpen(contentKeyHex, key, deviceId, deviceName) {
-      showMsg('جاري فتح الكتاب...', 'info');
+      showMsg('جاري فتح الفصل...', 'info');
       const payloadEl = document.getElementById('bs-payload');
       const b64 = payloadEl.textContent.trim();
 
@@ -797,7 +742,7 @@
       const keys = savedKeys();
       if (!keys.length || navigator.onLine === false) return false;
       form.classList.add('hidden');
-      statusSub.textContent = 'جاري فتح الكتاب...';
+      statusSub.textContent = 'جاري فتح الفصل...';
       showMsg('يرجى الانتظار...', 'info');
       for (const key of keys) {
         let res;
@@ -815,7 +760,7 @@
         if (!res || res.code === 'rate_limited') break;
       }
       clearMsg();
-      statusSub.textContent = 'أدخل مفتاح التفعيل الخاص بهذا الكتاب لفتحه على هذا الجهاز.';
+      statusSub.textContent = 'أدخل كود التفعيل لفتح هذا الفصل على جهازك.';
       form.classList.remove('hidden');
       return false;
     }
@@ -850,7 +795,7 @@
 
       keyInput.value = saved.key;
       form.classList.add('hidden');
-      statusSub.textContent = 'جاري التحقق من ترخيص الكتاب...';
+      statusSub.textContent = 'جاري التحقق من كود التفعيل...';
       showMsg('يرجى الانتظار...', 'info');
 
       if (navigator.onLine === false) {
@@ -880,12 +825,12 @@
           keyInput.value = saved.key;
         }
         form.classList.remove('hidden');
-        statusSub.textContent = 'أدخل مفتاح التفعيل الخاص بهذا الكتاب لفتحه على هذا الجهاز.';
-        showMsg(res.message || 'تعذر التحقق من المفتاح', 'err');
+        statusSub.textContent = 'أدخل كود التفعيل لفتح هذا الفصل على جهازك.';
+        showMsg(res.message || 'تعذر التحقق من الكود', 'err');
       } catch {
         if (await tryOpenOffline(saved, deviceId, deviceName)) return;
         form.classList.remove('hidden');
-        statusSub.textContent = 'أدخل مفتاح التفعيل الخاص بهذا الكتاب لفتحه على هذا الجهاز.';
+        statusSub.textContent = 'أدخل كود التفعيل لفتح هذا الفصل على جهازك.';
         showMsg('تعذر الاتصال بخادم التفعيل. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.', 'err');
       }
     }
@@ -896,7 +841,7 @@
       const key = formatKey(keyInput.value);
       keyInput.value = key;
       if (key.length !== 8) {
-        showMsg('أدخل مفتاح تفعيل مكوّن من 8 حروف وأرقام', 'err');
+        showMsg('أدخل كود تفعيل مكوّن من 8 حروف وأرقام', 'err');
         return;
       }
 
@@ -929,7 +874,7 @@
         showMsg('تعذر الاتصال بخادم التفعيل. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.', 'err');
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'تفعيل وفتح الكتاب';
+        submitBtn.textContent = 'تفعيل وفتح الفصل';
       }
     });
 
