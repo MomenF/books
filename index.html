@@ -220,11 +220,20 @@ footer{color:var(--ink3);font:600 12.5px/1.9 var(--f-ar);text-align:center}
   <section class="subject">
     <div class="unit"><span class="ut">المدرسين</span><span class="cnt">مدرس واحد</span></div>
     <div class="list" id="teachers">
-      <a class="ch" href="dr-alaa-sabra/" data-prefix="DR-ALAA-SABRA-">
+      <a class="ch" href="dr-alaa-sabra/" data-codes="DR-ALAA-SABRA-MATH1050-CH1 DR-ALAA-SABRA-MATH1050-CH2 DR-ALAA-SABRA-MATH1050-CH3 DR-ALAA-SABRA-MATH1050-CH4 DR-ALAA-SABRA-PHYS1010-CH1 DR-ALAA-SABRA-PHYS1010-CH2 DR-ALAA-SABRA-PHYS1010-CH3 DR-ALAA-SABRA-PHYS1010-CH4 DR-ALAA-SABRA-PHYS1010-CH5">
         <span class="hex" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.6V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.4"/><path d="M22 9.5V15"/></svg></span>
         <span class="txt">
           <span class="tname" dir="auto">Dr. Alaa Sabra</span>
-          <span class="meta">10 فصول · <bdi>Full Courses</bdi> · <bdi>Math</bdi> · <bdi>Physics</bdi></span>
+          <span class="meta">9 فصول · <bdi>Math</bdi> · <bdi>Physics</bdi></span>
+          <span class="state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>مفعّل على هذا الجهاز</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></span>
+      </a>
+      <a class="ch" href="dr-alaa-sabra/full-courses/" data-codes="DR-ALAA-SABRA-PHYS102-ALL-10-LESSONS">
+        <span class="hex" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.6V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.4"/><path d="M22 9.5V15"/></svg></span>
+        <span class="txt">
+          <span class="tname" dir="auto">Dr. Alaa Sabra · Full Courses</span>
+          <span class="meta">كورس واحد · <bdi>PHYS 102</bdi></span>
           <span class="state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>مفعّل على هذا الجهاز</span>
         </span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></span>
@@ -397,10 +406,10 @@ footer{color:var(--ink3);font:600 12.5px/1.9 var(--f-ar);text-align:center}
   var saved = [];
   try { for (var i = 0; i < localStorage.length; i++) saved.push(localStorage.key(i)); } catch (_) {}
   var list = document.getElementById('teachers');
-  var cards = list.querySelectorAll('a[data-prefix]');
+  var cards = list.querySelectorAll('a[data-codes]');
   for (var c = cards.length - 1; c >= 0; c--) {
-    var pre = '__bs_v1_lic_' + cards[c].getAttribute('data-prefix');
-    var has = saved.some(function (k) { return k.indexOf(pre) === 0; });
+    var codes = cards[c].getAttribute('data-codes').split(' ');
+    var has = codes.some(function (k) { return k && saved.indexOf('__bs_v1_lic_' + k) !== -1; });
     if (has) { cards[c].querySelector('.state').classList.add('on'); list.insertBefore(cards[c], list.firstChild); }
   }
 })();

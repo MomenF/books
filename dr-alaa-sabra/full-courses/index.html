@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1640">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Dr. Alaa Sabra · Full Courses">
+<meta name="description" content="الكتب التفاعلية">
+<meta property="og:title" content="Full Courses · Dr. Alaa Sabra">
+<meta property="og:description" content="الكتب التفاعلية">
+<meta property="og:image" content="https://momenf.github.io/books/icon-512.png">
+<title>Full Courses · Dr. Alaa Sabra</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="../../icon-192.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Sora:wght@700;800&display=swap">
+<style>
+:root{
+  --navy:#0b1640;--navy2:#13277a;--navy3:#1d3aa8;--blue:#2f5bff;--cyan:#1ebbf0;--orange:#ffb020;
+  --ink:#0b1640;--ink2:#3d4a73;--ink3:#7d88a8;--line:#e3e8f4;--line2:#cfd7ea;--bg:#f3f5fb;
+  --f-h:"Sora","Plus Jakarta Sans",system-ui,sans-serif;
+  --f-b:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-ar:"Cairo","Segoe UI",Tahoma,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --sh1:0 1px 2px rgba(11,22,64,.06),0 6px 18px -10px rgba(11,22,64,.28);
+  --hex:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{min-height:100%;margin:0}
+body{background:#dfe4f1;color:var(--ink);font-family:var(--f-ar);-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+#app{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;max-width:480px;margin:0 auto;background:var(--bg);isolation:isolate}
+#app::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(47,91,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(47,91,255,.045) 1px,transparent 1px);background-size:22px 22px}
+@media (min-width:520px){#app{box-shadow:0 0 0 1px var(--line2),0 30px 80px -30px rgba(11,22,64,.35)}}
+.hero{position:relative;overflow:hidden;padding:calc(22px + env(safe-area-inset-top)) 20px 26px;border-radius:0 0 28px 28px;background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 60%,var(--navy3) 100%);color:#fff;box-shadow:0 20px 40px -24px rgba(11,22,64,.8)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;-webkit-mask:linear-gradient(180deg,#000,transparent 85%);mask:linear-gradient(180deg,#000,transparent 85%)}
+.hero::after{content:"";position:absolute;top:-10px;left:24px;width:84px;height:132px;background:linear-gradient(115deg,transparent 0 22%,var(--blue) 22% 38%,transparent 38% 46%,var(--cyan) 46% 60%,transparent 60% 68%,var(--orange) 68% 80%,transparent 80%)}
+.back{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;padding:6px 13px;border:1px solid rgba(255,255,255,.22);border-radius:99px;background:rgba(255,255,255,.1);color:#fff;font:700 13px var(--f-ar);text-decoration:none}
+.top{position:relative;z-index:1;display:flex;align-items:center;gap:12px;animation:rise .6s var(--ease) both}
+.cap{flex:none;display:grid;place-items:center;width:48px;height:48px;border:2px solid rgba(30,187,240,.8);border-radius:50%}
+.cap svg{width:26px;height:26px}
+.k{color:#9fb6ff;font:700 13px/1.5 var(--f-ar)}
+.k b{display:block;color:#fff;font:800 23px/1.3 var(--f-h),var(--f-ar)}
+.lead{position:relative;z-index:1;margin:18px 0 0;max-width:34ch;color:#c9d6ff;font:600 13.5px/1.85 var(--f-ar);animation:rise .7s var(--ease) .1s both}
+.body{flex:1;display:grid;align-content:start;gap:18px;padding:18px 16px calc(24px + env(safe-area-inset-bottom))}
+.install{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--sh1);animation:rise .7s var(--ease) .15s both}
+.install .ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(110deg,var(--navy),var(--navy3));color:#fff;box-shadow:inset 0 -3px 0 var(--orange)}
+.install .ic svg{width:21px;height:21px}
+.install div{flex:1;min-width:0}
+.install b{display:block;color:var(--navy);font:800 15px/1.4 var(--f-ar)}
+.install span{display:block;color:var(--ink2);font:600 12.5px/1.6 var(--f-ar)}
+.install button{flex:none;min-height:42px;padding:0 18px;border:0;border-radius:12px;background:linear-gradient(110deg,var(--navy),var(--navy3));color:#fff;font:800 14px var(--f-ar);box-shadow:inset 0 -3px 0 var(--orange);cursor:pointer}
+.subject{animation:rise .7s var(--ease) .2s both}
+.unit{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 2px 10px}
+.uno{flex:none;padding:6px 8px;border-radius:6px;background:var(--navy);color:#fff;font:800 10.5px/1 var(--f-h);letter-spacing:1.6px;box-shadow:inset 0 -2px 0 var(--orange)}
+.ut{color:var(--navy);font:800 18px/1.3 var(--f-h),var(--f-ar)}
+.cnt{color:var(--ink3);font:700 12.5px var(--f-ar)}
+.list{display:grid;gap:10px}
+.ch{display:flex;align-items:center;gap:12px;min-height:76px;padding:12px 14px;border:1px solid var(--line);border-right:4px solid var(--blue);border-radius:14px;background:#fff;color:inherit;text-decoration:none;box-shadow:var(--sh1);transition:transform .12s}
+.ch:active{transform:scale(.99)}
+.hex{position:relative;flex:none;display:grid;place-items:center;width:46px;height:46px}
+.hex::before{content:"";position:absolute;inset:0;background:linear-gradient(150deg,var(--cyan),var(--blue));-webkit-clip-path:var(--hex);clip-path:var(--hex)}
+.hex b{position:relative;color:#fff;font:800 17px var(--f-h)}
+.hex svg{position:relative;width:24px;height:24px;color:#fff}
+.txt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.ar{color:var(--navy);font:800 16px/1.5 var(--f-ar)}
+.tname{color:var(--navy);font:800 16.5px/1.45 var(--f-h),var(--f-ar)}
+.en{align-self:stretch;color:var(--ink3);font:600 12.5px/1.45 var(--f-b);text-align:right}
+.meta{color:var(--ink3);font:700 12.5px/1.5 var(--f-ar)}
+.state{display:none;align-items:center;gap:4px;margin-top:4px;padding:2px 9px;border-radius:99px;background:#e6f7f0;color:#08774f;font:700 11.5px var(--f-ar)}
+.state.on{display:inline-flex}
+.state svg{width:12px;height:12px}
+.go{flex:none;color:var(--ink3)}
+.go svg{display:block;width:20px;height:20px}
+footer{color:var(--ink3);font:600 12.5px/1.9 var(--f-ar);text-align:center}
+.parts{display:grid;gap:18px}
+.part{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:var(--sh1);animation:rise .7s var(--ease) .2s both}
+.part-head{position:relative;display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(110deg,var(--sc),var(--sc2));color:#fff;overflow:hidden}
+.part-head::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:18px 18px;pointer-events:none}
+.part-ic{position:relative;z-index:1;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3)}
+.part-ic svg{width:24px;height:24px}
+.part-t{position:relative;z-index:1;flex:1;min-width:0}
+.part-t b{display:block;font:800 19px/1.25 var(--f-h)}
+.part-t small{display:block;margin-top:2px;opacity:.92;font:700 12.5px/1.4 var(--f-ar)}
+.part-t small bdi{font-family:var(--f-h);letter-spacing:.6px}
+.part-list{display:grid;gap:10px;padding:12px;background:var(--st)}
+.part .ch{border-color:var(--sl);border-right-color:var(--sc)}
+.part .hex::before{background:linear-gradient(150deg,var(--sc2),var(--sc))}
+.free-tag{display:inline-block;margin-inline-start:6px;padding:2px 8px;border-radius:6px;background:#0e9f6e;color:#fff;font:800 10.5px/1.5 var(--f-h);letter-spacing:1.4px;vertical-align:2px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
+.free-note{margin-top:4px;color:#08774f;font:700 11.5px var(--f-ar)}
+.guide-bg{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(11,22,64,.55);animation:fadein .2s}
+.guide{width:100%;max-width:480px;max-height:100%;overflow:auto;padding:16px 18px calc(16px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:#fff;animation:sheetup .35s var(--ease)}
+.g-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.g-head b{color:var(--navy);font:800 18px var(--f-ar)}
+.g-x{width:36px;height:36px;border:0;border-radius:10px;background:#f1f4fb;color:var(--ink2);font:700 22px/1 var(--f-h);cursor:pointer}
+.phone{position:relative;width:230px;height:460px;margin:0 auto;border:8px solid var(--navy);border-radius:38px;background:var(--navy);box-shadow:0 24px 40px -22px rgba(11,22,64,.7)}
+.screen{position:relative;width:214px;height:444px;overflow:hidden;border-radius:30px;background:#f2f4f9;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+.status{display:flex;justify-content:space-between;padding:6px 16px 0;height:20px;color:#111;font:700 10px/14px -apple-system,"Segoe UI",sans-serif}
+.st-r{width:26px;height:9px;margin-top:2px;border-radius:3px;background:#111}
+.pg{padding:10px 10px 0}
+.pg-hero{position:relative;height:92px;border-radius:14px;background:linear-gradient(160deg,var(--navy),var(--navy3));overflow:hidden}
+.pg-hero i{position:absolute;top:-8px;left:14px;width:30px;height:70px;background:linear-gradient(115deg,transparent 0 22%,var(--blue) 22% 38%,transparent 38% 46%,var(--cyan) 46% 60%,transparent 60% 68%,var(--orange) 68% 80%,transparent 80%)}
+.pg-hero b{position:absolute;right:14px;top:30px;width:90px;height:12px;border-radius:6px;background:rgba(255,255,255,.85)}
+.pg-hero s{position:absolute;right:14px;top:52px;width:120px;height:8px;border-radius:4px;background:rgba(255,255,255,.4)}
+.pg-card{height:52px;margin-top:9px;border:1px solid var(--line);border-right:3px solid var(--blue);border-radius:10px;background:#fff}
+.bar{position:absolute;left:0;right:0;display:flex;align-items:center;background:rgba(249,249,251,.96);color:#0a84ff;font:400 22px/1 -apple-system,sans-serif}
+.ios-bar{bottom:0;height:52px;justify-content:space-around;padding:0 8px 8px;border-top:1px solid #dfe3ea}
+.ios-bar .share{display:grid;place-items:center;width:30px;height:30px}
+.ios-bar .share svg{width:22px;height:22px;color:#0a84ff}
+.ios-bar .bk{width:18px;height:14px;border:2px solid #0a84ff;border-radius:2px}
+.ios-bar .tb{width:15px;height:15px;border:2px solid #0a84ff;border-radius:4px}
+.and-bar{top:20px;height:44px;gap:8px;padding:0 10px;border-bottom:1px solid #dfe3ea;color:#333}
+.and-bar .url{flex:1;padding:6px 10px;border-radius:99px;background:#e9edf4;font:500 10.5px -apple-system,Roboto,sans-serif}
+.and-bar .dots{width:22px;text-align:center;font:700 20px/1 Roboto,sans-serif}
+.and-only{display:none!important}
+.phone[data-os="android"] .and-only{display:block!important}
+.phone[data-os="android"] .and-bar{display:flex!important}
+.phone[data-os="android"] .ios-only{display:none!important}
+.row{position:relative;padding:9px 14px;border-bottom:1px solid #eceff4;color:#111;font:500 12px/1.25 -apple-system,Roboto,sans-serif}
+.row small{display:block;color:#8a8fa3;font:600 9.5px var(--f-ar)}
+.row em{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:400 18px -apple-system,sans-serif;color:#111;font-style:normal}
+.row.hl{background:transparent;transition:background .3s .35s}
+.sheet-mock{position:absolute;left:0;right:0;bottom:0;height:232px;padding-top:8px;border-radius:16px 16px 0 0;background:#fff;box-shadow:0 -10px 30px rgba(0,0,0,.18);transform:translateY(105%);transition:transform .45s var(--ease)}
+.sh-app{display:flex;align-items:center;gap:8px;padding:6px 14px 10px;border-bottom:1px solid #eceff4}
+.sh-app img,.add-app img{width:34px;height:34px;border-radius:9px}
+.sh-app span,.add-app span{color:#111;font:700 11.5px/1.3 -apple-system,sans-serif}
+.sh-app small,.add-app small{display:block;color:#8a8fa3;font-weight:500;font-size:9.5px}
+.menu-mock{position:absolute;top:24px;right:8px;width:150px;border-radius:10px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.22);opacity:0;transform:scale(.85);transform-origin:top right;transition:opacity .3s,transform .35s var(--ease)}
+.add-mock{position:absolute;inset:20px 0 0;background:#f2f2f7;opacity:0;transform:translateY(24px);transition:opacity .35s,transform .4s var(--ease)}
+.add-top{display:flex;align-items:center;justify-content:space-between;padding:12px 12px;color:#0a84ff;font:500 11.5px -apple-system,sans-serif}
+.add-top b{color:#111;font-weight:700;font-size:11px}
+.add-top .add-btn{font-weight:700}
+.add-app{display:flex;align-items:center;gap:10px;margin:10px 12px;padding:10px;border-radius:12px;background:#fff}
+.add-hint{display:flex;align-items:center;justify-content:space-between;margin:0 12px;padding:10px;border-radius:12px;background:#fff;color:#111;font:500 11px -apple-system,sans-serif}
+.add-hint i{width:30px;height:18px;border-radius:99px;background:#34c759;position:relative}
+.add-hint i::after{content:"";position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.dlg-mock{position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0;transition:opacity .35s}
+.dlg{position:absolute;left:18px;right:18px;top:170px;padding:16px;border-radius:18px;background:#fff;text-align:center;transform:scale(.9);transition:transform .35s var(--ease)}
+.dlg img{width:40px;height:40px;border-radius:10px}
+.dlg b{display:block;margin-top:6px;color:#111;font:700 13px Roboto,sans-serif}
+.dlg small{display:block;color:#666;font:500 10.5px Roboto,sans-serif}
+.dlg-btns{display:flex;justify-content:flex-end;gap:16px;margin-top:14px;color:#1a73e8;font:700 11.5px Roboto,sans-serif}
+.home-mock{position:absolute;inset:0;background:linear-gradient(160deg,#4f6bd8,#9a5ad1 55%,#e07b9a);opacity:0;transition:opacity .45s}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 12px;padding:44px 16px 0}
+.apps i{width:38px;height:38px;margin:0 auto;border-radius:10px;opacity:.9}
+.my-app{grid-column:3;display:flex;flex-direction:column;align-items:center;gap:3px;transform:scale(0)}
+.my-app img{width:38px;height:38px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.my-app small{max-width:60px;overflow:hidden;color:#fff;font:600 8.5px -apple-system,sans-serif;white-space:nowrap;text-overflow:ellipsis}
+.phone[data-step="2"] .sheet-mock{transform:none}
+.phone[data-step="2"] .menu-mock{opacity:1;transform:none}
+.phone[data-step="2"] .row.hl{background:#e8efff}
+.phone[data-step="3"] .add-mock{opacity:1;transform:none}
+.phone[data-step="3"] .dlg-mock{opacity:1}
+.phone[data-step="3"] .dlg{transform:none}
+.phone[data-step="3"] .menu-mock{opacity:0}
+.phone[data-step="4"] .home-mock{opacity:1}
+.phone[data-step="4"] .my-app{animation:appin .6s cubic-bezier(.34,1.56,.64,1) .3s both}
+.finger{position:absolute;z-index:5;width:34px;height:34px;border:2.5px solid #fff;border-radius:50%;background:rgba(255,176,32,.55);box-shadow:0 2px 10px rgba(0,0,0,.3);transform:translate(-50%,-50%);transition:left .6s var(--ease),top .6s var(--ease);animation:tap 1.4s ease-in-out .5s infinite;pointer-events:none}
+@keyframes tap{0%,100%{transform:translate(-50%,-50%) scale(1);box-shadow:0 0 0 0 rgba(255,176,32,.7)}35%{transform:translate(-50%,-50%) scale(.78)}70%{box-shadow:0 0 0 14px rgba(255,176,32,0)}}
+@keyframes appin{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes fadein{from{opacity:0}}
+@keyframes sheetup{from{transform:translateY(40px);opacity:.4}}
+.g-dots{display:flex;justify-content:center;gap:6px;margin:14px 0 8px}
+.g-dots i{width:8px;height:8px;border-radius:99px;background:#d5dbea;transition:width .3s,background .3s}
+.g-dots i.on{width:22px;background:var(--navy)}
+.g-cap{min-height:52px;margin:0 0 12px;color:var(--ink);font:700 14.5px/1.8 var(--f-ar);text-align:center}
+.g-nav{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.g-nav button{min-height:48px;border:1px solid var(--line2);border-radius:14px;background:#fff;color:var(--navy);font:800 15px var(--f-ar);cursor:pointer}
+.g-nav button:disabled{opacity:.4}
+.g-nav .g-main{border:0;background:linear-gradient(110deg,var(--navy),var(--navy3));color:#fff;box-shadow:inset 0 -3px 0 var(--orange)}
+.g-note{margin:12px 0 0;color:var(--ink3);font:600 12px/1.7 var(--f-ar);text-align:center}
+.hidden{display:none!important}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* laptop and tablet: full-width header, content in a centered column, subjects side by side */
+@media (min-width:720px){
+#app{max-width:none;box-shadow:none}
+.hero{border-radius:0;padding:calc(36px + env(safe-area-inset-top)) max(28px,calc(50% - 540px)) 44px}
+.hero::after{left:max(24px,calc(50% - 540px));width:110px;height:170px}
+.cap{width:60px;height:60px}
+.cap svg{width:32px;height:32px}
+.k{font-size:15px}
+.k b{font-size:32px}
+.lead{max-width:62ch;font-size:15px}
+.body{gap:24px;padding:32px max(28px,calc(50% - 540px)) calc(40px + env(safe-area-inset-bottom))}
+#teachers{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.parts{grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:24px;align-items:start}
+.parts.one .part-list{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+.guide-bg{align-items:center;padding:24px}
+.guide{max-width:440px;border-radius:24px}
+}
+@media (hover:hover){.ch{transition:transform .15s,box-shadow .15s}.ch:hover{transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(11,22,64,.55)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="hero">
+    <a class="back" href="../../">&rarr; كل المدرسين</a>
+    <div class="top">
+      <span class="cap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.6V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.4"/><path d="M22 9.5V15"/></svg></span>
+      <div class="k"><bdi>Dr. Alaa Sabra</bdi><b dir="auto">Full Courses</b></div>
+    </div>
+    <p class="lead">اختر الكورس وأدخل كود التفعيل. كل كود يعمل على جهاز واحد فقط.</p>
+  </header>
+
+  <main class="body">
+  <section id="install" class="install hidden">
+    <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7.5v6"/><path d="m9.5 11 2.5 2.5 2.5-2.5"/></svg></span>
+    <div>
+      <b>ثبّت التطبيق على موبايلك</b>
+      <span>افتح الكتب من أيقونة على الشاشة الرئيسية مثل أي تطبيق.</span>
+    </div>
+    <button id="install-btn" type="button">تثبيت</button>
+  </section>
+
+  <div class="parts one">
+  <section class="part" style="--sc:#7c3aed;--sc2:#c026d3;--st:#f7f2ff;--sl:#e4d4fd">
+    <div class="part-head">
+      <span class="part-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg></span>
+      <div class="part-t"><b dir="auto">Full Courses</b><small><bdi>PHYS 102</bdi> · كورس واحد</small></div>
+    </div>
+    <div class="part-list">
+      <a class="ch" href="phys102-all-10-lessons/">
+        <span class="hex"><b>1</b></span>
+        <span class="txt">
+          <span class="ar">الفيزياء العامة (1) للهندسة</span>
+          <span class="en" dir="ltr">General Physics (1) for Engineering</span>
+          <span class="state" data-code="DR-ALAA-SABRA-PHYS102-ALL-10-LESSONS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>مفعّل على هذا الجهاز</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></span>
+      </a>
+    </div>
+  </section>
+  </div>
+
+  <footer>
+    
+    <div>كود التفعيل يعمل على جهاز واحد فقط</div>
+  </footer>
+  </main>
+</div>
+
+<div id="guide" class="guide-bg hidden">
+  <div class="guide" role="dialog" aria-modal="true" aria-labelledby="g-title">
+    <div class="g-head">
+      <b id="g-title">إزاي تثبّت التطبيق</b>
+      <button id="g-close" class="g-x" type="button" aria-label="إغلاق">×</button>
+    </div>
+    <div class="phone" data-os="ios" data-step="1" dir="ltr" aria-hidden="true">
+      <div class="screen">
+        <div class="status"><span>9:41</span><span class="st-r"></span></div>
+        <div class="pg">
+          <div class="pg-hero"><i></i><b></b><s></s></div>
+          <div class="pg-card"></div><div class="pg-card"></div><div class="pg-card"></div>
+        </div>
+        <div class="bar ios-only ios-bar"><i>‹</i><i>›</i><span class="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span><i class="bk"></i><i class="tb"></i></div>
+        <div class="bar and-only and-bar"><span class="url">momenf.github.io/books</span><span class="dots">⋮</span></div>
+        <div class="sheet-mock ios-only">
+          <div class="sh-app"><img src="../../icon-192.png" alt=""><span>Dr. Alaa Sabra · Full Courses<small>momenf.github.io</small></span></div>
+          <div class="row">Copy <small>نسخ</small></div>
+          <div class="row">Add Bookmark <small>إضافة إشارة</small></div>
+          <div class="row hl">Add to Home Screen <small>إضافة إلى الشاشة الرئيسية</small><em>+</em></div>
+          <div class="row">Find on Page <small>بحث في الصفحة</small></div>
+        </div>
+        <div class="menu-mock and-only">
+          <div class="row">New tab <small>علامة تبويب جديدة</small></div>
+          <div class="row">Bookmarks <small>الإشارات</small></div>
+          <div class="row hl">Install app <small>تثبيت التطبيق</small></div>
+          <div class="row">Share <small>مشاركة</small></div>
+        </div>
+        <div class="add-mock ios-only">
+          <div class="add-top"><span>Cancel</span><b>Add to Home Screen</b><span class="add-btn">Add</span></div>
+          <div class="add-app"><img src="../../icon-192.png" alt=""><span><b>Dr. Alaa Sabra · Full Courses</b><small>momenf.github.io</small></span></div>
+          <div class="add-hint">Open as Web App <i></i></div>
+        </div>
+        <div class="dlg-mock and-only">
+          <div class="dlg"><img src="../../icon-192.png" alt=""><b>Install app?</b><small>Dr. Alaa Sabra · Full Courses</small><div class="dlg-btns"><span>Cancel</span><span class="dlg-ok">Install</span></div></div>
+        </div>
+        <div class="home-mock">
+          <div class="apps">
+            <i style="background:#34c759"></i><i style="background:#0a84ff"></i><i style="background:#ff9f0a"></i><i style="background:#ff375f"></i>
+            <i style="background:#5e5ce6"></i><i style="background:#64d2ff"></i><i style="background:#30d158"></i><i style="background:#ffd60a"></i>
+            <span class="my-app"><img src="../../icon-192.png" alt=""><small>Dr. Alaa Sabra · Full Courses</small></span>
+          </div>
+        </div>
+        <span class="finger"></span>
+      </div>
+    </div>
+    <div class="g-dots"><i></i><i></i><i></i><i></i></div>
+    <p id="g-cap" class="g-cap" aria-live="polite"></p>
+    <div class="g-nav">
+      <button id="g-prev" type="button">السابق</button>
+      <button id="g-next" class="g-main" type="button">التالي</button>
+    </div>
+    <p class="g-note">لو فاتح الرابط من جوه واتساب أو إنستجرام، افتحه في Safari أو Chrome الأول.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var ROOT = "../../";
+  var standalone = navigator.standalone === true || Boolean(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(navigator.userAgent);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register(ROOT + 'sw.js', { scope: ROOT }).catch(function () {});
+  // inside a teacher's installed app, the app is that teacher's only
+  var backLink = document.querySelector('.back');
+  if (standalone && backLink) backLink.style.display = 'none';
+
+  // ----- animated install guide
+  var guide = document.getElementById('guide');
+  var phone = guide.querySelector('.phone');
+  var finger = guide.querySelector('.finger');
+  var cap = document.getElementById('g-cap');
+  var dots = guide.querySelectorAll('.g-dots i');
+  var next = document.getElementById('g-next');
+  var prev = document.getElementById('g-prev');
+  var CAPS = {
+    ios: [
+      'افتح الرابط في Safari واضغط زر المشاركة أسفل الشاشة. (لو مش ظاهر، اضغط ••• الأول وبعدين «مشاركة»)',
+      'انزل في القائمة واختار «إضافة إلى الشاشة الرئيسية» (Add to Home Screen).',
+      'اضغط «إضافة» (Add) أعلى الشاشة.',
+      'خلاص! افتح التطبيق من الأيقونة الجديدة، واكتب كود التفعيل من جوه التطبيق.'
+    ],
+    android: [
+      'افتح الرابط في Chrome واضغط ⋮ أعلى الشاشة.',
+      'اختار «تثبيت التطبيق» (Install app) أو «إضافة إلى الشاشة الرئيسية».',
+      'اضغط «تثبيت» (Install).',
+      'خلاص! افتح التطبيق من الأيقونة الجديدة، واكتب كود التفعيل من جوه التطبيق.'
+    ]
+  };
+  var TAPS = { ios: [[107, 418], [150, 400], [186, 46], [133, 166]], android: [[196, 42], [150, 140], [158, 278], [125, 168]] };
+  var os = 'ios';
+  var step = 1;
+  var timer = null;
+  var reduce = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function show(n) {
+    step = n;
+    phone.setAttribute('data-step', String(n));
+    cap.textContent = CAPS[os][n - 1];
+    finger.style.left = TAPS[os][n - 1][0] + 'px';
+    finger.style.top = TAPS[os][n - 1][1] + 'px';
+    for (var d = 0; d < dots.length; d++) dots[d].className = d === n - 1 ? 'on' : '';
+    prev.disabled = n === 1;
+    next.textContent = n === 4 ? 'تمام، فهمت' : 'التالي';
+  }
+  function play() {
+    clearTimeout(timer);
+    if (reduce) return;
+    timer = setTimeout(function () { show(step === 4 ? 1 : step + 1); play(); }, step === 4 ? 4000 : 3000);
+  }
+  function openGuide(which) {
+    os = which;
+    phone.setAttribute('data-os', os);
+    guide.classList.remove('hidden');
+    show(1);
+    play();
+  }
+  function closeGuide() {
+    clearTimeout(timer);
+    guide.classList.add('hidden');
+    try { localStorage.setItem('__bs_guide_seen', '1'); } catch (_) {}
+  }
+  next.addEventListener('click', function () { if (step === 4) closeGuide(); else { show(step + 1); play(); } });
+  prev.addEventListener('click', function () { if (step > 1) { show(step - 1); play(); } });
+  document.getElementById('g-close').addEventListener('click', closeGuide);
+  guide.addEventListener('click', function (e) { if (e.target === guide) closeGuide(); });
+
+  // ----- install button
+  var box = document.getElementById('install');
+  var deferred = null;
+  // the app card is for phones; on a laptop the books open in the browser
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    if (!standalone && (ios || android)) box.classList.remove('hidden');
+  });
+  window.addEventListener('appinstalled', function () {
+    deferred = null;
+    box.classList.add('hidden');
+  });
+  if (!standalone && (ios || android)) box.classList.remove('hidden');
+  document.getElementById('install-btn').addEventListener('click', function () {
+    if (deferred) {
+      var ev = deferred;
+      deferred = null;
+      ev.prompt();
+      ev.userChoice.then(function (c) { if (c && c.outcome === 'accepted') box.classList.add('hidden'); }, function () {});
+      return;
+    }
+    openGuide(ios ? 'ios' : 'android');
+  });
+  var seen = false;
+  try { seen = localStorage.getItem('__bs_guide_seen') === '1'; } catch (_) {}
+  if (!standalone && (location.hash === '#guide' || (ios && !seen))) setTimeout(function () { openGuide(ios || !android ? 'ios' : 'android'); }, 700);
+
+  var saved = [];
+  try { for (var i = 0; i < localStorage.length; i++) saved.push(localStorage.key(i)); } catch (_) {}
+  var marks = document.querySelectorAll('.state[data-code]');
+  for (var m = 0; m < marks.length; m++) {
+    if (saved.indexOf('__bs_v1_lic_' + marks[m].getAttribute('data-code')) !== -1) marks[m].classList.add('on');
+  }
+})();
+</script>
+</body>
+</html>
